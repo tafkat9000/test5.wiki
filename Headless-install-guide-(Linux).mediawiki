@@ -16,8 +16,7 @@ Hemis will automatically install and start up.
 
 If you are not installing as root on a clean (Ubuntu) VPS. The script will not work and you will need to install manually.
 
-First, determine what version of Hemis you need. For most distributions, ,<code>Hemis-Linux.zip</code> will work fine. For a 32bit Raspberry PI you will need 
-<code>Hemis-Arm32.zip</code>. For a 64bit Raspberry PI you'll need <code>Hemis-AArch.zip</code>.
+First, determine what version of Hemis you need. For most distributions <code>Hemis-Linux.zip</code> will work fine. For a 32bit Raspberry PI you will need <code>Hemis-Arm32.zip</code>. For a 64bit Raspberry PI you'll need <code>Hemis-AArch.zip</code>.
 
 First, we make sure we have <code>unzip</code> installed: 
  sudo apt install unzip -y
