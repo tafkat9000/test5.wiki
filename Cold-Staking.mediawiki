@@ -2,8 +2,12 @@
 <b>Hemis Cold Staking</b>
 </div>
 
+=== Note before reading ===
+
+This is a copy of the Cold Staking implementation document for PIVX. Cold staking functionality for Hemis is identical to that of PIVX.
+
 === Abstract ===
-This document describes an implementation of "Cold Staking" for the PIVX network. Functionality for Hemis is identical.<br>
+This document describes an implementation of "Cold Staking" for the PIVX network.<br>
 With the proposed system, the private keys of the coins being staked are no longer required to be held in a online (hot) node. 
 The owner of the coins can safely store the keys offline (for example with a hardware or paper wallet), hence the term "cold".
 
