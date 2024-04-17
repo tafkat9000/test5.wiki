@@ -1,6 +1,6 @@
 ==Note before reading==
 
-Below is legacy documentation. In Hemis, accounts were replaced with labels. The core functionality remains the same.
+This is legacy documentation. In Hemis, accounts were replaced with labels. The basic functionality remains the same however.
 
 == Introduction ==
 
