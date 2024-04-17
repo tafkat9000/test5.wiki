@@ -47,7 +47,7 @@ Required arguments are denoted inside &lt; and &gt; Optional arguments are insid
 |-
 | <code>gettxoutsetinfo</code> || &nbsp; || Returns statistics about the unspent transaction output set. || N
 |-
-| <code>scantxoutset</code> || &lt;action&gt; ( &lt;scanobjects&gt; ) || ???????? || N
+| <code>scantxoutset</code> || &lt;action&gt; [ &lt;scanobjects&gt; ] || ???????? || N
 |-
 | <code>verifychain</code> || [numblocks=288] || Verifies blockchain database. || N
 |-
@@ -97,25 +97,26 @@ Required arguments are denoted inside &lt; and &gt; Optional arguments are insid
 |-
 | <code>listquorums</code> || &nbsp; || ?????????? || ?
 |-
-| <code>protx_list</code> || (detailed wallet_only valid_only height) || ?????????? || ?
+| <code>protx_list</code> || [detailed wallet_only valid_only height] || ?????????? || ?
 |-
-| <code>protx_register</code> || &lt;collateralHash&gt; &lt;collateralIndex&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; ( operatorReward &lt;operatorPayoutAddress&gt; ) || ?????????? || ?
+| <code>protx_register</code> || &lt;collateralHash&gt; &lt;collateralIndex&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; [ operatorReward &lt;operatorPayoutAddress&gt; ] || ?????????? || ?
 |-
-| <code>protx_register_fund</code> || &lt;collateralAddress&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; ( operatorReward &lt;operatorPayoutAddress&gt; ) || ?????????? || ?
+| <code>protx_register_fund</code> || &lt;collateralAddress&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; [ operatorReward &lt;operatorPayoutAddress&gt; ] || ?????????? || ?
 |-
-| <code>protx_register_prepare</code> || &lt;collateralHash&gt; &lt;collateralIndex&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; ( operatorReward &lt;operatorPayoutAddress&gt; ) || ?????????? || ?
+| <code>protx_register_prepare</code> || &lt;collateralHash&gt; &lt;collateralIndex&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; [ operatorReward &lt;operatorPayoutAddress&gt; ] || ?????????? || ?
 |-
 | <code>protx_register_submit</code> || &lt;tx&gt; &lt;sig&gt; || ?????????? || ?
 |-
-| <code>protx_update_revoke</code> || &lt;proTxHash&gt; ( &lt;operatorKey&gt; reason )  || ?????????? || ?
+| <code>protx_update_revoke</code> || &lt;proTxHash&gt; [ &lt;operatorKey&gt; reason ]  || ?????????? || ?
 |-
-| <code>protx update_registrar</code> || &lt;ProTxHash&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; ( &lt;ownerKey&gt; ) || ?????????? || ?
+| <code>protx update_registrar</code> || &lt;ProTxHash&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; [ &lt;ownerKey&gt; ] || ?????????? || ?
 |-
-| <code>protx_update_service</code> || &lt;proTxHash&gt; &lt;ipAndPort&gt; ( &lt;operatorPayoutAddress&gt; &lt;operatorKey&gt; ) || ?????????? || ?
+| <code>protx_update_service</code> || &lt;proTxHash&gt; &lt;ipAndPort&gt; [ &lt;operatorPayoutAddress&gt; &lt;operatorKey&gt; ] || ?????????? || ?
 |-
 | <code>quorumdkgsimerror</code> || &lt;error_type&gt; &lt;rate&gt; || This enables simulation of errors and malicious behaviour in the DKG. || ?
 |-
 | <code>quorumdkgstatus</code> || &nbsp; || ?????????? || ?
+|-
 !colspan="4" | Gamemaster
 |-
 | <code>creategamemasterbroadcast</code> || &lt;command&gt; ( &lt;alias&gt; ) || ????? || N
@@ -124,57 +125,28 @@ Required arguments are denoted inside &lt; and &gt; Optional arguments are insid
 |-
 | <code>decodegamemasterbroadcast</code> || &lt;hexstring&gt; || ????? || N
 |-
-| <code>getbudgetinfo</code> || [proposal] || Show current masternode budgets with optional filter by proposal name. || N
+| <code>gamemastercurrent</code> || &nbsp; || ????????????????????? || N
 |-
-| <code>getbudgetprojection</code> || &nbsp; || Show the projection of which proposals will be paid the next cycle. || N
+| <code>getgamemastercount</code> || &nbsp; || Get gamemaster count values. || N
 |-
-| <code>getbudgetvotes</code> || &lt;proposal&gt; || Print vote information for a budget proposal. || N
+| <code>getgamemasteroutputs</code> || &nbsp; || Print all gamemaster transaction outputs. || N
 |-
-| <code>getmasternodecount</code> || &nbsp; || Get masternode count values. || N
+| <code>getgamemasterscores</code> || [blocks=10] || Print list of winning gamemaster by score. || N
 |-
-| <code>getmasternodeoutputs</code> || &nbsp; || Print all masternode transaction outputs. || N
+| <code>getgamemasterstatus</code> || &nbsp; || Print gamemaster status. || N
 |-
-| <code>getmasternodescores</code> || [blocks=10] || Print list of winning masternode by score. || N
+| <code>getgamemasterwinners</code> || [blocks=10] [filter] || Print the gamemaster winners for the last ''n'' blocks || N
 |-
-| <code>getmasternodestatus</code> || &nbsp; || Print masternode status. || N
+| <code>initgamemaster</code> || &lt;privkey&gt; [ &lt;address&gt; ] || ???? || N
 |-
-| <code>getmasternodewinners</code> || [blocks=10] [filter] || Print the masternode winners for the last ''n'' blocks || N
+| <code>listgamemasterconf</code> || [filter] || Print gamemaster.conf in JSON format. || N
 |-
-| <code>getnextsuperblock</code> || &nbsp; || Print the next super block height || N
+| <code>listgamemasters</code> || [filter] || Get a ranked list of gamemasters. Optional filter by txhash, status, or payment address. || N
 |-
-| <code>getpoolinfo</code> || &nbsp; || '''Depreciated in version 3.0.0''' Returns anonymous pool-related information || N
+| <code>relaygamemasterbroadcast</code> || &lt;hexstring&gt; || ??????????????? || N
 |-
-| <code>listmasternodeconf</code> || [filter] || Print masternode.conf in JSON format. || N
+| <code>startgamemaster</code> || &lt;local&#124;all&#124;many&#124;missing&#124;disabled&#124;alias&gt; &lt;lockwallet&gt; [alias] || Attempts to start one or more gamemaster(s). || Y/N
 |-
-| <code>listmasternodes</code> || [filter] || Get a ranked list of masternodes. Optional filter by txhash, status, or payment address. || N
-|-
-| <code>masternode</code> || &lt;command&gt; || '''Depreciated in version 2.3.1''' Set of commands to execute masternode related actions. || Y/N
-|-
-| <code>masternodeconnect</code> || &lt;address&gt; || Attempts to connect to specified masternode address. || N
-|-
-| <code>masternodecurrent</code> || &nbsp || Get current masternode winner. || N
-|-
-| <code>masternodedebug</code> || &nbsp || Print masternode status. || N
-|-
-| <code>mnbudget</code> || &lt;command&gt; [passphrase] || '''Depreciated in version 2.3.1''' Vote or show current budgets. || N
-|-
-| <code>mnbudgetrawvote</code> || &lt;masternode-tx-hash&gt; &lt;masternode-tx-index&gt; &lt;proposal-hash&gt; &lt;yes&#124;no&gt; &lt;time&gt; &lt;vote-sig&gt; || Compile and relay a proposal vote with provided external signature instead of signing vote internally. || N
-|-
-| <code>mnbudgetvote</code> || &lt;local&#124;many&#124;alias&gt; &lt;votehash&gt; &lt;yes&#124;no&gt; [alias] || Vote on a budget proposal. || N
-|-
-| <code>mnfinalbudget</code> || &lt;command&gt; [passphrase] || Vote or show current budgets. || Y/N
-|-
-| <code>mnsync</code> || &lt;status&#124;reset&gt; || Returns the sync status or resets sync. || N
-|-
-| <code>preparebudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;pivx-address&gt; &lt;monthly-payment&gt; || Prepare proposal for network by signing and creating tx. || Y
-|-
-| <code>spork</code> || &lt;show&#124;active&gt; || Print raw value or active status of sporks. || N
-|-
-| <code>startmasternode</code> || &lt;local&#124;all&#124;many&#124;missing&#124;disabled&#124;alias&gt; &lt;lockwallet&gt; [alias] || Attempts to start one or more masternode(s). || Y/N
-|-
-| <code>submitbudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;pivx-address&gt; &lt;monthly-payment&gt; &lt;fee-tx&gt; || Submit proposal to the network. || N
-|-
-
 !colspan="4" | Mining
 |-
 | <code>prioritisetransaction</code> || &lt;txid&gt; &lt;priority delta&gt; &lt;fee delta&gt; || Accepts the transaction into mined blocks at a higher (or lower) priority || N
@@ -183,9 +155,9 @@ Required arguments are denoted inside &lt; and &gt; Optional arguments are insid
 |-
 | <code>addnode</code> || &lt;node&gt; &lt;add&#124;remove&#124;onetry&gt; || Attempts add or remove a node from the addnode list. Or try a connection to a node once. || N
 |-
-| <code>clearbanned</code> || &nbsp; || '''version 3.1.0''' Clear all banned IPs. || N
+| <code>clearbanned</code> || &nbsp; || '''version 1.1.1''' Clear all banned IPs. || N
 |-
-| <code>disconnectnode</code> || &lt;node&gt; || '''version 3.1.0''' Immediately disconnects from the specified node. || N
+| <code>disconnectnode</code> || &lt;node&gt; || '''version 1.1.1''' Immediately disconnects from the specified node. || N
 |-
 | <code>getaddednodeinfo</code> || &lt;dns&gt; [node] || Returns information about the given added node, or all added nodes.
 (note that onetry addnodes are not listed here)
@@ -200,67 +172,13 @@ otherwise connected information will also be available. || N
 |-
 | <code>getpeerinfo</code> || &nbsp; || Returns data about each connected network node as a json array of objects. || N
 |-
-| <code>listbanned</code> || &nbsp; || '''version 3.1.0''' List all banned IPs/Subnets. || N
+| <code>listbanned</code> || &nbsp; || '''version 1.1.1''' List all banned IPs/Subnets. || N
 |-
 | <code>ping</code> || &nbsp; || Requests that a ping be sent to all other nodes, to measure ping time. || N
 |-
-| <code>setban</code> || &lt;ip(/netmask)&gt; &lt;add&#124;remove&gt; [bantime] [absolute] || '''version 3.1.0''' Attempts add or remove a IP/Subnet from the banned list. || N
+| <code>setban</code> || &lt;ip(/netmask)&gt; &lt;add&#124;remove&gt; [bantime] [absolute] || '''version 1.1.1''' Attempts add or remove a IP/Subnet from the banned list. || N
 |-
-!colspan="4" | PIVX
-|-
-| <code>checkbudgets</code> || &nbsp; || Initiates a buddget check cycle manually. || N
-|-
-| <code>createmasternodekey</code> || &nbsp; || Create a new masternode private key. || N
-|-
-| <code>getbudgetinfo</code> || [proposal] || Show current masternode budgets with optional filter by proposal name. || N
-|-
-| <code>getbudgetprojection</code> || &nbsp; || Show the projection of which proposals will be paid the next cycle. || N
-|-
-| <code>getbudgetvotes</code> || &lt;proposal&gt; || Print vote information for a budget proposal. || N
-|-
-| <code>getmasternodecount</code> || &nbsp; || Get masternode count values. || N
-|-
-| <code>getmasternodeoutputs</code> || &nbsp; || Print all masternode transaction outputs. || N
-|-
-| <code>getmasternodescores</code> || [blocks=10] || Print list of winning masternode by score. || N
-|-
-| <code>getmasternodestatus</code> || &nbsp; || Print masternode status. || N
-|-
-| <code>getmasternodewinners</code> || [blocks=10] [filter] || Print the masternode winners for the last ''n'' blocks || N
-|-
-| <code>getnextsuperblock</code> || &nbsp; || Print the next super block height || N
-|-
-| <code>getpoolinfo</code> || &nbsp; || '''Depreciated in version 3.0.0''' Returns anonymous pool-related information || N
-|-
-| <code>listmasternodeconf</code> || [filter] || Print masternode.conf in JSON format. || N
-|-
-| <code>listmasternodes</code> || [filter] || Get a ranked list of masternodes. Optional filter by txhash, status, or payment address. || N
-|-
-| <code>masternode</code> || &lt;command&gt; || '''Depreciated in version 2.3.1''' Set of commands to execute masternode related actions. || Y/N
-|-
-| <code>masternodeconnect</code> || &lt;address&gt; || Attempts to connect to specified masternode address. || N
-|-
-| <code>masternodecurrent</code> || &nbsp || Get current masternode winner. || N
-|-
-| <code>masternodedebug</code> || &nbsp || Print masternode status. || N
-|-
-| <code>mnbudget</code> || &lt;command&gt; [passphrase] || '''Depreciated in version 2.3.1''' Vote or show current budgets. || N
-|-
-| <code>mnbudgetrawvote</code> || &lt;masternode-tx-hash&gt; &lt;masternode-tx-index&gt; &lt;proposal-hash&gt; &lt;yes&#124;no&gt; &lt;time&gt; &lt;vote-sig&gt; || Compile and relay a proposal vote with provided external signature instead of signing vote internally. || N
-|-
-| <code>mnbudgetvote</code> || &lt;local&#124;many&#124;alias&gt; &lt;votehash&gt; &lt;yes&#124;no&gt; [alias] || Vote on a budget proposal. || N
-|-
-| <code>mnfinalbudget</code> || &lt;command&gt; [passphrase] || Vote or show current budgets. || Y/N
-|-
-| <code>mnsync</code> || &lt;status&#124;reset&gt; || Returns the sync status or resets sync. || N
-|-
-| <code>preparebudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;pivx-address&gt; &lt;monthly-payment&gt; || Prepare proposal for network by signing and creating tx. || Y
-|-
-| <code>spork</code> || &lt;show&#124;active&gt; || Print raw value or active status of sporks. || N
-|-
-| <code>startmasternode</code> || &lt;local&#124;all&#124;many&#124;missing&#124;disabled&#124;alias&gt; &lt;lockwallet&gt; [alias] || Attempts to start one or more masternode(s). || Y/N
-|-
-| <code>submitbudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;pivx-address&gt; &lt;monthly-payment&gt; &lt;fee-tx&gt; || Submit proposal to the network. || N
+| <code>setnetworkactive</code> || &lt;true|false&gt; || ???????? || N
 |-
 !colspan="4" | Raw Transactions
 |-
@@ -281,32 +199,53 @@ otherwise connected information will also be available. || N
 | <code>createmultisig</code> || &lt;nrequired&gt; &lt;'["key",...]'&gt; || Creates a multi-signature address with n signature of m keys required. || N
 |-
 | <code>estimatefee</code> || &lt;nblocks&gt; || Estimates the approximate fee per kilobyte needed for a transaction to begin confirmation within nblocks blocks. || N
+| <code>estimatesmartfee</code> || &lt;nblocks&gt; || ?????????????????????. || N
 |-
-| <code>estimatepriority</code> || &lt;nblocks&gt; || Estimates the approximate priority a zero-fee transaction needs to begin confirmation within nblocks blocks. || N
+| <code>validateaddress</code> || &lt;hemisaddress&gt; || Return information about the given Hemis address. || N
 |-
-| <code>validateaddress</code> || &lt;pivxaddress&gt; || Return information about the given pivx address. || N
-|-
-| <code>verifymessage</code> || &lt;pivxaddress&gt; &lt;signature&gt; &lt;message&gt; || Verify a signed message. || N
+| <code>verifymessage</code> || &lt;hemisaddress&gt; &lt;signature&gt; &lt;message&gt; || Verify a signed message. || N
 |-
 !colspan="4" | Wallet
 |-
-| <code>addmultisigaddress</code> || &lt;nrequired&gt; &lt;'["key",...]'&gt; [account] || Add a nrequired-to-sign multisignature address to the wallet.
-Each key is a PIVX address or hex-encoded public key.
-If 'account' is specified, assign address to that account. || Y/N
+| <code>abandontransaction</code> || &lt;txid&gt; || ??????????? || Y/N
 |-
-| <code>autocombinerewards</code> || &lt;true&#124;false&gt; [threshold] || Wallet will automatically monitor for any coins with value below the threshold amount, and combine them if they reside with the same PIVX address. || Y
+| <code>abortrescan</code> || &nbsp; || ??????????? || Y/N
+|-
+| <code>addmultisigaddress</code> || &lt;nrequired&gt; &lt;'["key",...]'&gt; [account] || Add a nrequired-to-sign multisignature address to the wallet.
+Each key is a Hemis address or hex-encoded public key.
+If 'account' is specified, assign address to that account. || Y/N
 |-
 | <code>backupwallet</code> || &lt;destination&gt; || Safely copies wallet.dat to destination, which can be a directory or a path with filename. || N
 |-
-| <code>bip38decrypt</code> || &lt;pivxaddress&gt; &lt;passphrase&gt; || Decrypts and then imports password protected private key. || Y
+| <code>bip38decrypt</code> || &lt;hemisaddress&gt; &lt;passphrase&gt; || Decrypts and then imports password protected private key. || Y
 |-
-| <code>bip38encrypt</code> || &lt;pivxaddress&gt; &lt;passphrase&gt; || Encrypts a private key corresponding to 'pivxaddress'. || Y
+| <code>bip38encrypt</code> || &lt;hemisaddress&gt; &lt;passphrase&gt; || Encrypts a private key corresponding to 'hemisaddress'. || Y
 |-
-| <code>dumpprivkey</code> || &lt;pivxaddress&gt; || Reveals the private key corresponding to 'pivxaddress'. || Y
+| <code>delegatestake</code> || &lt;staking_addr&gt; &lt;amount&gt; [ &lt;owner_addr&gt; &lt;ext_owner&gt; &lt;include_delegated&gt; &lt;from_shield force&gt; ] || ????????????????????????????? || ?
+|-
+| <code>delegatoradd</code> || &lt;address&gt; [ &lt;label&gt; ] || ????????????????????? || ?
+|-
+| <code>delegatorremove</code> || &lt;address&gt; || ??????????????????????? || ?
+|-
+| <code>dumpprivkey</code> || &lt;pivxaddress&gt; || Reveals the private key corresponding to 'hemisaddress'. || Y
 |-
 | <code>dumpwallet</code> || &lt;filename&gt; || Dumps all wallet keys in a human-readable format. || Y
 |-
 | <code>encryptwallet</code> || &lt;passphrase&gt; || Encrypts the wallet with &lt;passphrase&gt;. || N
+|-
+| <code>exportsaplingkey</code> || &lt;shield_addr&gt; || ???????? || ?
+|-
+| <code>exportsaplingviewingkey</code> || &lt;shield_addr&gt; || ???????? || ?
+|-
+| <code>fundrawtransaction</code> || &lt;hexstring&gt; [options] || ???????? || ?
+|-
+| <code>exportsaplingviewingkey</code> || &lt;shield_addr&gt; || ???????? || ?
+|-
+| <code>getaccount</code> || &lt;pivxaddress&gt; || Returns the account associated with the given addres
+|-
+| <code>getaccount</code> || &lt;pivxaddress&gt; || Returns the account associated with the given addres
+|-
+| <code>getaccount</code> || &lt;pivxaddress&gt; || Returns the account associated with the given addres
 |-
 | <code>getaccount</code> || &lt;pivxaddress&gt; || Returns the account associated with the given address. || N
 |-
