@@ -241,27 +241,33 @@ If 'account' is specified, assign address to that account. || Y/N
 |-
 | <code>exportsaplingviewingkey</code> || &lt;shield_addr&gt; || ???????? || ?
 |-
-| <code>getaccount</code> || &lt;pivxaddress&gt; || Returns the account associated with the given addres
+| <code>getaddressesbylabel</code> || &lt;label&gt; || ?????????????????????? || ?
 |-
-| <code>getaccount</code> || &lt;pivxaddress&gt; || Returns the account associated with the given addres
+| <code>getaddressinfo</code> || &lt;address&gt; || ?????????????????????? || ?
 |-
-| <code>getaccount</code> || &lt;pivxaddress&gt; || Returns the account associated with the given addres
-|-
-| <code>getaccount</code> || &lt;pivxaddress&gt; || Returns the account associated with the given address. || N
-|-
-| <code>getaccountaddress</code> || &lt;account&gt; || Returns the current bitcoin address for receiving payments to this account. If &lt;account&gt; does not exist, it will be created along with an associated new address that will be returned. || N
-|-
-| <code>getaddressesbyaccount</code> || &lt;account&gt; || Returns the list of addresses for the given account. || N
+| <code>getautocombinethreshold</code> || &nbsp; || ?????????????????????? || ?
 |-
 | <code>getbalance</code> || [account] [minconf=1] [includeWatchonly=false] || If [account] is not specified, returns the server's total available balance.<br/>If [account] is specified, returns the balance in the account. || N
 |-
-| <code>getnewaddress</code> || [account] || Returns a new PIVX address for receiving payments.  If [account] is specified payments received with the address will be credited to [account]. || Y
+| <code>getcoldstakingbalance</code> || &nbsp; || ?????????????????????? || ?
 |-
-| <code>getrawchangeaddress</code> || &nbsp; || Returns a new PIVX address, for receiving change.  This is for use with raw transactions, NOT normal use. || N
+| <code>getdelegatedbalance</code> || &nbsp; || ?????????????????????? || ?
 |-
-| <code>getreceivedbyaccount</code> || [account] [minconf=1] || Returns the total amount received by addresses with [account] in transactions with at least [minconf] confirmations. If [account] not provided return will include all transactions to all accounts. || N
+| <code>getnewaddress</code> || [label] || Returns a new Hemis address for receiving payments.  If [label] is specified payments received with the address will be credited to [label]. || Y
 |-
-| <code>getreceivedbyaddress</code> || &lt;pivxaddress&gt; [minconf=1] || Returns the amount received by &lt;pivxaddress&gt; in transactions with at least [minconf] confirmations. It correctly handles the case where someone has sent to the address in multiple transactions. Keep in mind that addresses are only ever used for receiving transactions. Works only for addresses in the local wallet, external addresses will always show 0. || N
+| <code>getnewshieldaddress</code> || [label] || ????????????????????? || Y
+|-
+| <code>getnewstakingaddress</code> || [label] || ????????????????????? || Y
+|-
+| <code>getrawchangeaddress</code> || &nbsp; || Returns a new Hemis address for receiving change.  This is for use with raw transactions, NOT normal use. || N
+|-
+| <code>getreceivedbyaddress</code> || &lt;hemisaddress&gt; [minconf=1] || Returns the amount received by &lt;hemisaddress&gt; in transactions with at least [minconf] confirmations. It correctly handles the case where someone has sent to the address in multiple transactions. Keep in mind that addresses are only ever used for receiving transactions. Works only for addresses in the local wallet, external addresses will always show 0. || N
+|-
+| <code>getreceivedbylabel</code> || &lt;label&gt; [minconf=1] || Returns the total amount received by addresses with [label] in transactions with at least [minconf] confirmations. If [label] not provided return will include all transactions to all accounts.  || N
+|-
+| <code>getsaplingnotescount</code> || [minconf=1] || ????????????? || N
+|-
+| <code>getshieldbalance</code> || &lt;hemisaddress&gt; [minconf=1 include_watchonly] || ????????????????? || N
 |-
 | <code>getstakesplitthreshold</code> || &nbsp || Returns the threshold for stake splitting. || N
 |-
@@ -276,32 +282,52 @@ If 'account' is specified, assign address to that account. || Y/N
 |-
 | <code>importaddress</code> || &lt;address&gt; [label] [rescan=true] || Adds an address or script (in hex) that can be watched as if it were in your wallet but cannot be used to spend. || Y
 |-
-| <code>importprivkey</code> || &lt;pivxprivkey&gt; [label] [rescan=true] || Adds a private key (as returned by dumpprivkey) to your wallet. || Y
+| <code>importmulti/code> || &lt;requests&gt; [options] || ??????? || Y
+|-
+| <code>importprivkey</code> || &lt;hemisPrivkey&gt; [label] [rescan=true] [is_staking_address=true] || Adds a private key (as returned by dumpprivkey) to your wallet. || Y
+|-
+| <code>importpubkey</code> || &lt;hemisPubkey&gt; [label] [rescan=true] || Adds a public key to your wallet. || ?
 |-
 | <code>importwallet</code> || &lt;filename&gt; || Imports keys from a wallet dump file (see dumpwallet). || Y
 |-
 | <code>keypoolrefill</code> || &lt;newsize&gt; || Fills the keypool. || Y
 |-
-| <code>listaccounts</code> || [minconf] [includeWatchonly=false] || Returns Object that has account names as keys, account balances as values. || N
-|-
 | <code>listaddressgroupings</code> || &nbsp; || Returns all addresses in the wallet and info used for coincontrol. || N
+|-
+| <code>listcoldutxos</code> || [not_whitelisted || ???????? || N
+|-
+| <code>listdelegators</code> || [blacklist] || ???????????? || N
+|-
+| <code>listlabels</code> || [ &lt;purpose&gt; || ? || ?
 |-
 | <code>listlockunspent</code> || &nbsp; || Returns list of temporarily unspendable outputs. || N
 |-
-| <code>listreceivedbyaccount</code> || [minconf=1] [includeempty=false] [includeWatchonly=false] || List balances by account. || N
-|-
 | <code>listreceivedbyaddress</code> || [minconf=1] [includeempty=false] [includeWatchonly=false] || List balances by receiving address. || N
 |-
+| <code>listreceivedbylabel</code> || [minconf=1] [includeempty=false] [includeWatchonly=false] || List balances by label. || N
+|-
+| <code>listreceivedbyshieldaddress</code> || &lt;address&gt; [minconf=1] || ?????????????? || N
+|-
+| <code>listshieldaddress</code> || [include_watchonly] || ?????????????? || N
+|-
+| <code>listshieldunspent</code> || [minconf=1] [maxconf=1] [include_watchonly] [&lt;shieldaddress&gt;,...] || ?????????????? || N
+|-
 | <code>listsinceblock</code> || [blockhash] [target-confirmations] [includeWatchonly=false] || Get all transactions in blocks since block [blockhash], or all transactions if omitted. || N
+|-
+| <code>liststakingaddresses</code> || &nbsp; || ????????????? || ?
 |-
 | <code>listtransactions</code> || [account] [count=10] [from=0] [includeWatchonly=false] || Returns up to [count] most recent transactions skipping the first [from] transactions for account [account]. If [account] not provided it'll return recent transactions from all accounts.
 || N
 |-
 | <code>listunspent</code> || [minconf=1] [maxconf=9999999] ['["addresses",...]'] || Returns array of unspent transaction outputs with between minconf and maxconf (inclusive) confirmations. Optionally filter to only include txouts paid to specified addresses. || N
 |-
+| <code>listwallets</code> || &nbsp; || ????????????? || ?
+|-
 | <code>lockunspent</code> || &lt;unlock&gt; &lt;'[{"txid":"txid","vout":n},...]'&gt; || Updates list of temporarily unspendable outputs. || Y
 |-
-| <code>move</code> || &lt;fromaccount&gt; &lt;toaccount&gt; &lt;amount&gt; [minconf=1] [comment] || Move from one account in your wallet to another || N
+| <code>rawdelegatestake</code> || &lt;stakingaddr&gt; &lt;amount&gt; [&lt;owner_addr&gt;] [ext_owner] [include_delegated] [from_shield] || ????? || ?
+|-
+| <code>rawshieldsendmany</code> || &lt;fromaddress&gt;  [{&lt;address&gt;:... ,&lt;amount&gt;:...},...] [ minconf fee ] || ????? || ?
 |-
 | <code>sendfrom</code> || &lt;fromaccount&gt; &lt;topivxaddress&gt; &lt;amount&gt; [minconf=1] [comment] [comment-to] || &lt;amount&gt; is a real and is rounded to 8 decimal places. Will send the given amount to the given address, ensuring the account has a valid balance using [minconf] confirmations. Returns the transaction ID if successful (not in JSON object). || Y
 |-
