@@ -47,7 +47,7 @@ Required arguments are denoted inside &lt; and &gt; Optional arguments are insid
 |-
 | <code>gettxoutsetinfo</code> || &nbsp; || Returns statistics about the unspent transaction output set. || N
 |-
-| <code>scantxoutset</code> || &lt;<action> ( <scanobjects> )&gt; || Returns statistics about the unspent transaction output set. || N
+| <code>scantxoutset</code> || &lt;action ( <scanobjects> )&gt; || Returns statistics about the unspent transaction output set. || N
 |-
 | <code>invalidateblock</code> || &lt;hash&gt; || Permanently marks a block as invalid, as if it violated a consensus rule.|| N
 |-
