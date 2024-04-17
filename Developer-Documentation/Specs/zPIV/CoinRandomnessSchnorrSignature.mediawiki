@@ -2,6 +2,10 @@
 ==PublicCoinSpend v4 - Coin Randomness Schnorr Signature==
 </div>
 
+===Note before reading===
+
+The below is legacy PIVX documentation.
+
 === Abstract ===
 This document describes a new type of PublicCoinSpend, marked with version number '''4'''.
 
