@@ -95,25 +95,85 @@ Required arguments are denoted inside &lt; and &gt; Optional arguments are insid
 |-
 | <code>getquorummembers</code> || &lt;llmq_type&gt; &lt;quorum_hash&gt; || ?????????? || ?
 |-
-| <code>listquorums</code> || (count) || ?????????? || ?
+| <code>listquorums</code> || &nbsp; || ?????????? || ?
 |-
 | <code>protx_list</code> || (detailed wallet_only valid_only height) || ?????????? || ?
 |-
-| <code>protx_register</code> || &lt;collateralHash&gt; &lt;collateralIndex&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt;|| ?????????? || ?
+| <code>protx_register</code> || &lt;collateralHash&gt; &lt;collateralIndex&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; ( operatorReward &lt;operatorPayoutAddress&gt; ) || ?????????? || ?
 |-
-| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+| <code>protx_register_fund</code> || &lt;collateralAddress&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; ( operatorReward &lt;operatorPayoutAddress&gt; ) || ?????????? || ?
 |-
-| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+| <code>protx_register_prepare</code> || &lt;collateralHash&gt; &lt;collateralIndex&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; ( operatorReward &lt;operatorPayoutAddress&gt; ) || ?????????? || ?
 |-
-| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+| <code>protx_register_submit</code> || &lt;tx&gt; &lt;sig&gt; || ?????????? || ?
 |-
-| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+| <code>protx_update_revoke</code> || &lt;proTxHash&gt; ( &lt;operatorKey&gt; reason )  || ?????????? || ?
 |-
-| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+| <code>protx update_registrar</code> || &lt;ProTxHash&gt; &lt;operatorPubKey&gt; &lt;votingAddress&gt; &lt;payoutAddress&gt; ( &lt;ownerKey&gt; ) || ?????????? || ?
 |-
-| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+| <code>protx_update_service</code> || &lt;proTxHash&gt; &lt;ipAndPort&gt; ( &lt;operatorPayoutAddress&gt; &lt;operatorKey&gt; ) || ?????????? || ?
 |-
-| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+| <code>quorumdkgsimerror</code> || &lt;error_type&gt; &lt;rate&gt; || This enables simulation of errors and malicious behaviour in the DKG. || ?
+|-
+| <code>quorumdkgstatus</code> || &nbsp; || ?????????? || ?
+!colspan="4" | Gamemaster
+|-
+| <code>creategamemasterbroadcast</code> || &lt;command&gt; ( &lt;alias&gt; ) || ????? || N
+|-
+| <code>creategamemasterkey</code> || &nbsp; || Create a new gamemaster private key. || N
+|-
+| <code>decodegamemasterbroadcast</code> || &lt;hexstring&gt; || ????? || N
+|-
+| <code>getbudgetinfo</code> || [proposal] || Show current masternode budgets with optional filter by proposal name. || N
+|-
+| <code>getbudgetprojection</code> || &nbsp; || Show the projection of which proposals will be paid the next cycle. || N
+|-
+| <code>getbudgetvotes</code> || &lt;proposal&gt; || Print vote information for a budget proposal. || N
+|-
+| <code>getmasternodecount</code> || &nbsp; || Get masternode count values. || N
+|-
+| <code>getmasternodeoutputs</code> || &nbsp; || Print all masternode transaction outputs. || N
+|-
+| <code>getmasternodescores</code> || [blocks=10] || Print list of winning masternode by score. || N
+|-
+| <code>getmasternodestatus</code> || &nbsp; || Print masternode status. || N
+|-
+| <code>getmasternodewinners</code> || [blocks=10] [filter] || Print the masternode winners for the last ''n'' blocks || N
+|-
+| <code>getnextsuperblock</code> || &nbsp; || Print the next super block height || N
+|-
+| <code>getpoolinfo</code> || &nbsp; || '''Depreciated in version 3.0.0''' Returns anonymous pool-related information || N
+|-
+| <code>listmasternodeconf</code> || [filter] || Print masternode.conf in JSON format. || N
+|-
+| <code>listmasternodes</code> || [filter] || Get a ranked list of masternodes. Optional filter by txhash, status, or payment address. || N
+|-
+| <code>masternode</code> || &lt;command&gt; || '''Depreciated in version 2.3.1''' Set of commands to execute masternode related actions. || Y/N
+|-
+| <code>masternodeconnect</code> || &lt;address&gt; || Attempts to connect to specified masternode address. || N
+|-
+| <code>masternodecurrent</code> || &nbsp || Get current masternode winner. || N
+|-
+| <code>masternodedebug</code> || &nbsp || Print masternode status. || N
+|-
+| <code>mnbudget</code> || &lt;command&gt; [passphrase] || '''Depreciated in version 2.3.1''' Vote or show current budgets. || N
+|-
+| <code>mnbudgetrawvote</code> || &lt;masternode-tx-hash&gt; &lt;masternode-tx-index&gt; &lt;proposal-hash&gt; &lt;yes&#124;no&gt; &lt;time&gt; &lt;vote-sig&gt; || Compile and relay a proposal vote with provided external signature instead of signing vote internally. || N
+|-
+| <code>mnbudgetvote</code> || &lt;local&#124;many&#124;alias&gt; &lt;votehash&gt; &lt;yes&#124;no&gt; [alias] || Vote on a budget proposal. || N
+|-
+| <code>mnfinalbudget</code> || &lt;command&gt; [passphrase] || Vote or show current budgets. || Y/N
+|-
+| <code>mnsync</code> || &lt;status&#124;reset&gt; || Returns the sync status or resets sync. || N
+|-
+| <code>preparebudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;pivx-address&gt; &lt;monthly-payment&gt; || Prepare proposal for network by signing and creating tx. || Y
+|-
+| <code>spork</code> || &lt;show&#124;active&gt; || Print raw value or active status of sporks. || N
+|-
+| <code>startmasternode</code> || &lt;local&#124;all&#124;many&#124;missing&#124;disabled&#124;alias&gt; &lt;lockwallet&gt; [alias] || Attempts to start one or more masternode(s). || Y/N
+|-
+| <code>submitbudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;pivx-address&gt; &lt;monthly-payment&gt; &lt;fee-tx&gt; || Submit proposal to the network. || N
+|-
 
 !colspan="4" | Mining
 |-
