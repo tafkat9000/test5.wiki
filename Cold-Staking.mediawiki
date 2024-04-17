@@ -4,7 +4,7 @@
 
 === Note before reading ===
 
-This is a copy of the Cold Staking implementation document for PIVX. Cold staking functionality for Hemis is identical to that of PIVX.
+This is a copy of the Cold Staking implementation document for PIVX. Cold staking functionality for Hemis is identical to PIVX.
 
 === Abstract ===
 This document describes an implementation of "Cold Staking" for the PIVX network.<br>
