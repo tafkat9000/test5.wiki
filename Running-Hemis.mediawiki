@@ -290,7 +290,7 @@ An empty configuration file is automatically created on first run. By default, H
 |-
 | Linux
 | $HOME/.Hemis/
-| /home/username/.hemis/hemis.conf
+| /home/username/.Hemis/hemis.conf
 |-
 | Mac OSX
 | $HOME/Library/Application Support/Hemis/
