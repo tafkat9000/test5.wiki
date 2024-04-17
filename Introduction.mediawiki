@@ -1,0 +1,5 @@
+== Welcome to the Hemis Wiki ==
+
+The Hemis Wiki is based on the PIVX Wiki found here: https://github.com/PIVX-Project/PIVX/wiki
+
+This Wiki is a work in progress and it will be expanded and edited as we go.
