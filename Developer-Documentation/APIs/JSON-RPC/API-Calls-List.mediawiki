@@ -199,6 +199,7 @@ otherwise connected information will also be available. || N
 | <code>createmultisig</code> || &lt;nrequired&gt; &lt;'["key",...]'&gt; || Creates a multi-signature address with n signature of m keys required. || N
 |-
 | <code>estimatefee</code> || &lt;nblocks&gt; || Estimates the approximate fee per kilobyte needed for a transaction to begin confirmation within nblocks blocks. || N
+|-
 | <code>estimatesmartfee</code> || &lt;nblocks&gt; || ?????????????????????. || N
 |-
 | <code>validateaddress</code> || &lt;hemisaddress&gt; || Return information about the given Hemis address. || N
@@ -348,7 +349,7 @@ If 'label' is specified, assign address to that label. || Y/N
 | <code>setstakesplitthreshold</code> || &lt;value&gt; || This will set the output size of your stakes to never be below the given value. || Y
 |-
 | <code>settxfee</code> || &lt;amount&gt; || Set the transaction fee per kB. || N
--
+|-
 | <code>shieldsendmany</code> || {address:amount,...} [minconf=1] [fee] [subtract_fee_from] || ????? || Y
 |-
 | <code>signmessage</code> || &lt;hemisaddress&gt; &lt;message&gt; || Sign a message with the private key of an address. || Y
