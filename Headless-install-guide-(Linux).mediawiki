@@ -8,7 +8,7 @@ It can be found here: https://raw.githubusercontent.com/Hemis-Blockchain/Hemis/m
 
 The script assumes you are running as root on a clean (Ubuntu) VPS. To install Hemis, run the following command:
 
-``wget https://raw.githubusercontent.com/Hemis-Blockchain/Hemis/main/vps-install.sh && bash vps-install.sh``
+ wget https://raw.githubusercontent.com/Hemis-Blockchain/Hemis/main/vps-install.sh && bash vps-install.sh
 
 Hemis will automatically install and start up.
 
