@@ -166,18 +166,18 @@ These commands are accurate as of Hemis Core version '''v1.1.1'''.
 |-
 | &nbsp; || -zmqpubhashtx=&lt;address&gt; || Enable publish hash transaction in &lt;address&gt;
 |-
-| &nbsp; || -zmqpubhashtxlock=&lt;address&gt; || Enable publish hash transaction (locked via SwiftX) in &lt;address&gt;
+| &nbsp; || -zmqpubhashtxlock=&lt;address&gt; || Enable publish hash transaction in &lt;address&gt;
 |-
 | &nbsp; || -zmqpubrawblock=&lt;address&gt; || Enable publish raw block in &lt;address&gt;
 |-
 | &nbsp; || -zmqpubrawtx=&lt;address&gt; || Enable publish raw transaction in &lt;address&gt;
 |-
-| &nbsp; || -zmqpubrawtxlock=&lt;address&gt; || Enable publish raw transaction (locked via SwiftX) in &lt;address&gt;
+| &nbsp; || -zmqpubrawtxlock=&lt;address&gt; || Enable publish raw transaction in &lt;address&gt;
 |-
 |-
 | colspan="3" | <br /> '''Debugging/Testing options:'''
 |-
-| &nbsp; || -debug=&lt;category&gt; || Output debugging information (default: 0, supplying &lt;category&gt; is optional). If &lt;category&gt; is not supplied, output all debugging information.&lt;category&gt; can be: addrman, alert, bench, coindb, db, lock, rand, rpc, selectcoins, tor, mempool, net, proxy, hemis, (obfuscation, swiftx, masternode, mnpayments, mnbudget, zero), qt.
+| &nbsp; || -debug=&lt;category&gt; || Output debugging information (default: 0, supplying &lt;category&gt; is optional). If &lt;category&gt; is not supplied, output all debugging information.&lt;category&gt; can be: addrman, alert, bench, coindb, db, lock, rand, rpc, selectcoins, tor, mempool, net, proxy, hemis, (gamemaster, gmpayments, gmbudget), qt.
 |-
 | &nbsp; || -gen || Generate coins (default: 0)
 |-
@@ -197,7 +197,7 @@ These commands are accurate as of Hemis Core version '''v1.1.1'''.
 |-
 | &nbsp; || -testnet || Use the test network
 |-
-| &nbsp; || -litemode=&lt;n&gt; || Disable all Hemis specific functionality (Masternodes, Zerocoin, SwiftX, Budgeting) (0-1, default: 0)
+| &nbsp; || -litemode=&lt;n&gt; || Disable all Hemis specific functionality (Gamemasters, Budgeting) (0-1, default: 0)
 |-
 |-
 | colspan="3" | <br /> '''Staking options:'''
@@ -207,17 +207,17 @@ These commands are accurate as of Hemis Core version '''v1.1.1'''.
 | &nbsp; || -reservebalance=&lt;amt&gt; || Keep the specified amount available for spending at all times (default: 0)
 |-
 |-
-| colspan="3" | <br /> '''Masternode options:'''
+| colspan="3" | <br /> '''Gamemaster options:'''
 |-
-| &nbsp; || -masternode=&lt;n&gt; || Enable the client to act as a masternode (0-1, default: 0)
+| &nbsp; || -gamemaster=&lt;n&gt; || Enable the client to act as a gamemaster (0-1, default: 0)
 |-
-| &nbsp; || -mnconf=&lt;file&gt; || Specify masternode configuration file (default: masternode.conf)
+| &nbsp; || -gmconf=&lt;file&gt; || Specify gamemaster configuration file (default: gamemaster.conf)
 |-
-| &nbsp; || -mnconflock=&lt;n&gt; || Lock masternodes from masternode configuration file (default: 1)
+| &nbsp; || -gmconflock=&lt;n&gt; || Lock gamemasters from gamemaster configuration file (default: 1)
 |-
-| &nbsp; || -masternodeprivkey=&lt;privkey&gt; || Set the masternode private key
+| &nbsp; || -gamemasterprivkey=&lt;privkey&gt; || Set the gamemaster private key
 |-
-| &nbsp; || -masternodeaddr=&lt;addr&gt; || Set external address:port to get to this masternode (example: 128.127.106.235:51472)
+| &nbsp; || -gamemasteraddr=&lt;addr&gt; || Set external address:port to get to this gamemaster (example: 128.127.106.235:51472)
 |-
 | &nbsp; || -budgetvotemode=&lt;mode&gt; || Change automatic finalized budget voting behavior. mode=auto: Vote for only exact finalized budget match to my generated budget. (string, default: auto)
 |-
