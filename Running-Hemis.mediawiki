@@ -221,7 +221,6 @@ These commands are accurate as of Hemis Core version '''v1.1.1'''.
 |-
 | &nbsp; || -budgetvotemode=&lt;mode&gt; || Change automatic finalized budget voting behavior. mode=auto: Vote for only exact finalized budget match to my generated budget. (string, default: auto)
 |-
-|-
 | colspan="3" | <br /> '''Node relay options:'''
 |-
 | &nbsp; || -datacarrier || Relay and mine data carrier transactions (default: 1)
@@ -291,7 +290,7 @@ An empty configuration file is automatically created on first run. By default, H
 |-
 | Linux
 | $HOME/.Hemis/
-| /home/username/.hemis/Hemis.conf
+| /home/username/.hemis/hemis.conf
 |-
 | Mac OSX
 | $HOME/Library/Application Support/Hemis/
