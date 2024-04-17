@@ -1,10 +1,10 @@
-PIVX API call list (as of version 3.0.6)
+Hemis API call list (as of version 1.1.1)
 
 == Common operations ==
 
-=== Listing my PIVX addresses ===
+=== Listing my Hemis addresses ===
 
-Listing the PIVX [[address|addresses]] in your wallet is easily done via ''listreceivedbyaddress''. It normally lists only addresses which already have received transactions, however you can list all the addresses by setting the first argument to 0, and the second one to true.
+Listing the Hemis [[address|addresses]] in your wallet is easily done via ''listreceivedbyaddress''. It normally lists only addresses which already have received transactions, however you can list all the addresses by setting the first argument to 0, and the second one to true.
 
 [[accounts explained|Accounts]] are used to organize addresses.
 
@@ -21,6 +21,8 @@ Required arguments are denoted inside &lt; and &gt; Optional arguments are insid
 |-
 | <code>getblock</code> || &lt;hash&gt; [verbose] || Returns information about the block with the given hash. || N
 |-
+| <code>getbestsaplinganchor</code> || &lt;hash&gt; [verbose] || ????? || ?
+|-
 | <code>getblockchaininfo</code> || &nbsp; || Returns an object containing various state info regarding block chain processing. || N
 |-
 | <code>getblockcount</code> || &nbsp; || Returns the number of blocks in the longest block chain. || N
@@ -33,13 +35,19 @@ Required arguments are denoted inside &lt; and &gt; Optional arguments are insid
 |-
 | <code>getdifficulty</code> || &nbsp; || Returns the proof-of-work difficulty as a multiple of the minimum difficulty. || N
 |-
+| <code>getfeeinfo</code> || &lt;index&gt; || Returns fee info of block provided. || N
+|-
 | <code>getmempoolinfo</code> || &nbsp; || Returns details on the active state of the TX memory pool. || N
 |-
 | <code>getrawmempool</code> || [verbose] || Returns all transaction ids in memory pool as a json array of string transaction ids. || N
 |-
+| <code>getsupplyinfo</code> || [force_update] || ???????? || N
+|-
 | <code>gettxout</code> || &lt;txid&gt; &lt;n&gt; [includemempool=true] || Returns details about an unspent transaction output. || N
 |-
 | <code>gettxoutsetinfo</code> || &nbsp; || Returns statistics about the unspent transaction output set. || N
+|-
+| <code>scantxoutset</code> || &lt;<action> ( <scanobjects> )&gt; || Returns statistics about the unspent transaction output set. || N
 |-
 | <code>invalidateblock</code> || &lt;hash&gt; || Permanently marks a block as invalid, as if it violated a consensus rule.|| N
 |-
