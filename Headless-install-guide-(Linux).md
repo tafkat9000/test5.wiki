@@ -1,6 +1,6 @@
 This is a short guide on how to install Hemis from the command line on most Linux distributions.
 
-=== VPS ===
+== VPS ==
 
 We made a simple script that will install and launch Hemis on a standard (Ubuntu) linux VPS. 
 
