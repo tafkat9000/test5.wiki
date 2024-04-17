@@ -47,42 +47,77 @@ Required arguments are denoted inside &lt; and &gt; Optional arguments are insid
 |-
 | <code>gettxoutsetinfo</code> || &nbsp; || Returns statistics about the unspent transaction output set. || N
 |-
-| <code>scantxoutset</code> || &lt;action&gt; ( &lt;scanobjects&gt; ) || Returns statistics about the unspent transaction output set. || N
-|-
-| <code>invalidateblock</code> || &lt;hash&gt; || Permanently marks a block as invalid, as if it violated a consensus rule.|| N
-|-
-| <code>reconsiderblock</code> || &lt;hash&gt; || Removes invalidity status of a block and its descendants, reconsider them for activation.
-This can be used to undo the effects of invalidateblock. || N
+| <code>scantxoutset</code> || &lt;action&gt; ( &lt;scanobjects&gt; ) || ???????? || N
 |-
 | <code>verifychain</code> || [numblocks=288] || Verifies blockchain database. || N
+|-
+!colspan="4" | Budget
+|-
+| <code>checkbudgets</code> || &nbsp; || Initiates a budget check cycle manually. || N
+|-
+| <code>getbudgetinfo</code> || [proposal] || Show current gamemaster budgets with optional filter by proposal name. || N
+|-
+| <code>getbudgetprojection</code> || &nbsp; || Show the projection of which proposals will be paid the next cycle. || N
+|-
+| <code>getbudgetvotes</code> || &lt;proposal&gt; || Print vote information for a budget proposal. || N
+|-
+| <code>getnextsuperblock</code> || &nbsp; || Print the next super block height || N
+|-
+| <code>gmbudgetrawvote</code> || &lt;gamemaster-tx-hash&gt; &lt;gamemaster-tx-index&gt; &lt;proposal-hash&gt; &lt;yes&#124;no&gt; &lt;time&gt; &lt;vote-sig&gt; || Compile and relay a proposal vote with provided external signature instead of signing vote internally. || N
+|-
+| <code>gmbudgetvote</code> || &lt;local&#124;many&#124;alias&gt; &lt;votehash&gt; &lt;yes&#124;no&gt; [alias] || Vote on a budget proposal. || N
+|-
+| <code>gmfinalbudget</code> || &lt;command&gt; [passphrase] || Vote or show current budgets. || Y/N
+|-
+| <code>preparebudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;hemis-address&gt; &lt;monthly-payment&gt; || Prepare proposal for network by signing and creating tx. || Y
+|-
+| <code>submitbudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;hemis-address&gt; &lt;monthly-payment&gt; &lt;fee-tx&gt; || Submit proposal to the network. || N
 |-
 !colspan="4" | Control
 |-
 | <code>getinfo</code> || &nbsp; || Returns an object containing various state info. || N
 |-
+| <code>getmemoryinfo</code> || &nbsp; || ????????? || N
+|-
 | <code>help</code> || [command] || List all commands, or get help for a specified command. || N
 |-
-| <code>stop</code> || &nbsp; || Stop PIVX server. || N
+| <code>spork</code> || [name] &lt;value&gt; || ??????????? || ?
 |-
-!colspan="4" | Generating
+| <code>stop</code> || &nbsp; || Stop Hemis server. || N
 |-
-| <code>getgenerate</code> || &nbsp; || '''PoW Only''' Return if the server is set to generate coins or not. The default is false. It is set with the command line argument -gen (or pivx.conf setting gen) It can also be set with the setgenerate call. || N
+!colspan="4" | Evo
 |-
-| <code>setgenerate</code> || &lt;generate&gt; [genproclimit] || '''PoW Only''' Set 'generate' true or false to turn generation on or off. Generation is limited to 'genproclimit' processors, -1 is unlimited. See the getgenerate call for the current setting. || N
+| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
 |-
+| <code>getminedcommitment</code> || &lt;llmq_type&gt; &lt;quorum_hash&gt; || ?????????? || ?
+|-
+| <code>getquoruminfo</code> || &lt;llmq_type&gt; &lt;quorum_hash&gt; || ?????????? || ?
+|-
+| <code>getquorummembers</code> || &lt;llmq_type&gt; &lt;quorum_hash&gt; || ?????????? || ?
+|-
+| <code>listquorums</code> || (count) || ?????????? || ?
+|-
+| <code>protx_list</code> || (detailed wallet_only valid_only height) || ?????????? || ?
+|-
+| <code>protx_register</code> || &lt;collateralHash&gt; &lt;collateralIndex&gt; &lt;ipAndPort&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt; &lt;ownerAddress&gt;|| ?????????? || ?
+|-
+| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+|-
+| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+|-
+| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+|-
+| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+|-
+| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+|-
+| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+|-
+| <code>generateblskeypair</code> || &nbsp; || ?????????? || ?
+
 !colspan="4" | Mining
 |-
-| <code>getblocktemplate</code> || [jsonrequestobject] || '''PoW Only''' Returns data needed to construct a block to work on. || N
-|-
-| <code>getmininginfo</code> || &nbsp; || '''PoW Only''' Returns a json object containing mining-related information. || N
-|-
-| <code>getnetworkhashps</code> || [blocks] [height] || '''PoW Only''' Returns the estimated network hashes per second based on the last n blocks. || N
-|-
 | <code>prioritisetransaction</code> || &lt;txid&gt; &lt;priority delta&gt; &lt;fee delta&gt; || Accepts the transaction into mined blocks at a higher (or lower) priority || N
-|-
-| <code>reservebalance</code> || [reserve] [amount] || Show or set the reserve amount not participating in network protection. If no parameters provided current setting is printed. || Y
-|-
-| <code>submitblock</code> || &lt;hexdata&gt; [jsonparamatersobject] || '''PoW Only''' Attempts to submit new block to network. || N
 |-
 !colspan="4" | Network
 |-
