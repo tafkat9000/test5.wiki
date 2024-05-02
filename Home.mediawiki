@@ -8,4 +8,4 @@ Pages labelled as Legacy were taken from the PIVX wiki for completeness but may 
 
 
 
-[[Image: https://hemis.tech/wp-content/uploads/2024/02/image-8.png|500px]]
+[[/https://hemis.tech/wp-content/uploads/2024/02/image-8.png]]
